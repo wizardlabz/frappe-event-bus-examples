@@ -1,0 +1,9 @@
+{
+  "doctype": "Event Bus Message Template",
+  "template_name": "SalesOrderSubmitted",
+  "message_type": "SalesOrderSubmitted",
+  "version": "1",
+  "enabled": 1,
+  "description": "Full sales order message published on submit for analytics.",
+  "jinja_template": "{\n  \"message_type\": \"SalesOrderSubmitted\",\n  \"name\": {{ doc.name | tojson }},\n  \"customer\": {{ doc.customer | tojson }},\n  \"transaction_date\": {{ doc.transaction_date | tojson }},\n  \"currency\": {{ doc.currency | tojson }},\n  \"grand_total\": {{ doc.grand_total }},\n  \"items\": [\n    {%- for item in doc.items %}\n    {\"item_code\": {{ item.item_code | tojson }}, \"qty\": {{ item.qty }}, \"rate\": {{ item.rate }}}{% if not loop.last %},{% endif %}\n    {%- endfor %}\n  ]\n}"
+}

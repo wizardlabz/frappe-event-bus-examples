@@ -1,0 +1,9 @@
+{
+  "doctype": "Event Bus Message Template",
+  "template_name": "UpdateVariantMessage",
+  "message_type": "UpdateVariantMessage",
+  "version": "1",
+  "enabled": 1,
+  "description": "Compact variant-updated message for POS catalogue sync.",
+  "jinja_template": "{\n  \"message_type\": \"UpdateVariantMessage\",\n  \"name\": {{ doc.name | tojson }},\n  \"item_code\": {{ doc.item_code | tojson }},\n  \"item_name\": {{ doc.item_name | tojson }},\n  \"variant_of\": {{ doc.variant_of | tojson }},\n  \"brand\": {{ doc.brand | tojson }},\n  \"disabled\": {{ doc.disabled | int }},\n  \"modified\": {{ doc.modified | tojson }}\n}"
+}

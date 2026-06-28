@@ -1,0 +1,19 @@
+{
+  "doctype": "Event Bus Rule",
+  "rule_name": "Delivery Note Submitted to Logistics",
+  "enabled": 1,
+  "reference_doctype": "Delivery Note",
+  "event_type": "on_submit",
+  "condition": "",
+  "message_template": "DeliveryNoteSubmitted",
+  "description": "Publish submitted Delivery Notes to a durable logistics queue.",
+  "destinations": [
+    {
+      "enabled": 1,
+      "provider": "rabbitmq",
+      "connection": "Example RabbitMQ",
+      "destination": "Logistics Delivery Notes (queue)",
+      "routing_key": "delivery_note.submitted"
+    }
+  ]
+}
