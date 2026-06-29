@@ -1,0 +1,19 @@
+{
+  "doctype": "Event Bus Rule",
+  "rule_name": "Sales Order Submitted to Analytics",
+  "enabled": 1,
+  "reference_doctype": "Sales Order",
+  "event_type": "on_submit",
+  "condition": "",
+  "message_template": "SalesOrderSubmitted",
+  "description": "Publish every submitted Sales Order to a topic exchange for analytics.",
+  "destinations": [
+    {
+      "enabled": 1,
+      "provider": "rabbitmq",
+      "connection": "Example RabbitMQ",
+      "destination": "Analytics Sales (topic)",
+      "routing_key": "sales_order.submitted"
+    }
+  ]
+}

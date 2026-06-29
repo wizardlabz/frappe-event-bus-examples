@@ -1,0 +1,19 @@
+{
+  "doctype": "Event Bus Rule",
+  "rule_name": "Update Variant to POS",
+  "enabled": 1,
+  "reference_doctype": "Item",
+  "event_type": "on_update",
+  "condition": "doc.variant_of and not doc.disabled",
+  "message_template": "UpdateVariantMessage",
+  "description": "Broadcast enabled variant updates to POS via a fanout exchange.",
+  "destinations": [
+    {
+      "enabled": 1,
+      "provider": "rabbitmq",
+      "connection": "Example RabbitMQ",
+      "destination": "POS Items (fanout)",
+      "routing_key": ""
+    }
+  ]
+}

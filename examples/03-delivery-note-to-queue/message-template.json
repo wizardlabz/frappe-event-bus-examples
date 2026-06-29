@@ -1,0 +1,9 @@
+{
+  "doctype": "Event Bus Message Template",
+  "template_name": "DeliveryNoteSubmitted",
+  "message_type": "DeliveryNoteSubmitted",
+  "version": "1",
+  "enabled": 1,
+  "description": "Delivery note message published on submit to a logistics queue.",
+  "jinja_template": "{\n  \"message_type\": \"DeliveryNoteSubmitted\",\n  \"name\": {{ doc.name | tojson }},\n  \"customer\": {{ doc.customer | tojson }},\n  \"posting_date\": {{ doc.posting_date | tojson }},\n  \"set_warehouse\": {{ doc.set_warehouse | tojson }},\n  \"total_qty\": {{ doc.total_qty }}\n}"
+}
